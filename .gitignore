@@ -1,0 +1,69 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+.env/
+.venv/
+
+# Environment variables
+.env
+*.env
+
+# VS Code
+.vscode/
+
+# PyCharm
+.idea/
+
+# MacOS
+.DS_Store
+
+# Logs
+*.log
+
+# Jupyter
+.ipynb_checkpoints/
+
+# ChromaDB persistent data
+chroma_db/
+
+# Python build files
+build/
+dist/
+*.egg-info/
+
+# Coverage / testing
+.coverage
+htmlcov/
+.pytest_cache/
+
+# Docker
+*.tar
+
+# Temporary files
+tmp/
+temp/
+
+# Generated files
+*.sqlite3
+*.db
+
+# Ignore compiled binaries
+*.so
+*.dll
+*.exe
+
+# Ignore uploaded PDFs if needed
+docs/*.pdf
+
+# Ignore local config overrides
+config.local.conf
+
+# Ignore runtime cache
+.cache/
+
+# Ignore system files
+Thumbs.db

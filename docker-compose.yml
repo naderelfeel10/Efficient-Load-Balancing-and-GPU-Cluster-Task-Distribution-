@@ -1,0 +1,61 @@
+version: "3.11"
+services:
+  worker1:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.gpu_worker
+    container_name: worker1
+    environment:
+      - PORT=8001
+      - OLLAMA_BASE_URL=http://host.docker.internal:11434
+    command: ["uvicorn", "workers.worker_app:app", "--host", "0.0.0.0", "--port", "8001"]
+    ports:
+      - "8001:8001"
+    volumes:
+      - .:/app
+      - ./chroma_db:/app/chroma_db
+
+  worker2:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.worker
+    container_name: worker2
+    environment:
+      - PORT=8002
+      - OLLAMA_BASE_URL=http://host.docker.internal:11434
+    command: ["uvicorn", "workers.worker_app:app", "--host", "0.0.0.0", "--port", "8002"]
+    ports:
+      - "8002:8002"
+    volumes:
+      - .:/app
+      - ./chroma_db:/app/chroma_db
+
+  worker3:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.worker
+    container_name: worker3
+    environment:
+      - PORT=8003
+      - OLLAMA_BASE_URL=http://host.docker.internal:11434
+    command: ["uvicorn", "workers.worker_app:app", "--host", "0.0.0.0", "--port", "8003"]
+    ports:
+      - "8003:8003"
+    volumes:
+      - .:/app
+      - ./chroma_db:/app/chroma_db
+
+  worker4:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.worker
+    container_name: worker4
+    environment:
+      - PORT=8004
+      - OLLAMA_BASE_URL=http://host.docker.internal:11434
+    command: ["uvicorn", "workers.worker_app:app", "--host", "0.0.0.0", "--port", "8004"]
+    ports:
+      - "8004:8004"
+    volumes:
+      - .:/app
+      - ./chroma_db:/app/chroma_db
