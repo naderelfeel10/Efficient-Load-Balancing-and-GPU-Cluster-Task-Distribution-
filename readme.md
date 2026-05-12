@@ -106,41 +106,10 @@ Gemma3:1b	Language model
 Threading	Concurrent requests
 Requests	HTTP communication
 Uvicorn	ASGI server
-Project Structure
-project/
-│
-├── client/
-│   └── load_generator.py
-│
-├── common/
-│   └── models.py
-│
-├── docker/
-│   └── Dockerfile.worker
-│
-├── lb/
-│   └── load_balancer.py
-│
-├── llm/
-│   └── inference.py
-│
-├── master/
-│   └── scheduler.py
-│
-├── rag/
-│   ├── retriever.py
-│   └── setup_rag.py
-│
-├── workers/
-│   └── worker_app.py
-│
-├── docs/
-│
-├── chroma_db/
-│
-├── docker-compose.yml
-│
-└── main.py
+
+## Project Structure
+<img width="322" height="657" alt="image" src="https://github.com/user-attachments/assets/3944ecb0-dbc9-4ee6-b74a-a63a23eff5f7" />
+
 
 ## Workflow
 
@@ -151,25 +120,16 @@ Load balancer selects worker
 Worker retrieves semantic context
 LLM generates response
 Response returned to client
-RAG Pipeline
 
-User Query
-    ↓
-Sentence Transformer Embedding
-    ↓
-ChromaDB Similarity Search
-    ↓
-Retrieve Relevant Context
-    ↓
-LLM Inference
-    ↓
-Generated Response
-Fault Tolerance Mechanism
+## RAG Pipeline
+<img width="360" height="231" alt="image" src="https://github.com/user-attachments/assets/f50d9a98-4692-4efd-bec0-c39c3ddc936d" />
+
+## Fault Tolerance Mechanism
 Heartbeat Monitoring
 
 Workers expose:
 
-GET /health
+### GET /health
 
 The load balancer periodically checks worker status.
 
@@ -333,3 +293,14 @@ Modular design
 Dockerized deployment
 Concurrent request handling
 Semantic retrieval using RAG
+
+
+## how to run :
+first build docker:
+1. docker-compose up --build
+up docker :
+2. docker-compose up
+initiate ollama to serve all workers at the same time :
+3. $env:OLLAMA_NUM_PARALLEL=4; ollama serve
+run the main with number of users you want:
+4. python main.py --num_user 1000
